@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.spec
+build/
+dist/
+
+# Desktop build artifacts (keep Desktop/FileMorph.exe)
+Desktop/build/
+Desktop/dist/
+Desktop/*.spec
+
+# Android build artifacts & keys (keep Mobile/FileMorph.apk)
+Mobile/android/build/
+Mobile/android/*.keystore
+Mobile/android/*.jks
+*.keystore
+*.jks
+*.idsig
+
+# Node / scratch
+node_modules/
+package.json
+package-lock.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Large release binary (upload via GitHub Releases)
+FileMorph.exe

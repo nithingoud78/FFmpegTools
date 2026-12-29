@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>FileMorph</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Minimal Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <img src="logo_mark.png" alt="FileMorph">
+        <div class="brand-text">
+          <span class="brand-name">FileMorph</span>
+          <span class="brand-sub">Offline Media &amp; PDF Suite</span>
+        </div>
+      </div>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle theme"></button>
+    </header>
+
+    <!-- Category Tool Pills -->
+    <div class="tool-strip-wrap">
+      <div class="tool-strip" id="tool-strip"></div>
+    </div>
+
+    <!-- Main Scrollable Canvas -->
+    <main class="canvas">
+      <section class="tool-stage" id="tool-stage">
+        <div class="tool-head">
+          <h1 class="tool-title" id="tool-title"></h1>
+          <p class="tool-desc" id="tool-desc"></p>
+        </div>
+
+        <!-- Drop / Tap File Picker -->
+        <div class="drop-zone" id="drop-zone" role="button" tabindex="0">
+          <div class="drop-icon" id="drop-icon"></div>
+          <div class="drop-title" id="drop-title">Tap to select files</div>
+          <div class="drop-sub" id="drop-sub">Processed locally on your device</div>
+        </div>
+        <input type="file" id="file-input" class="hidden">
+
+        <!-- Queued File Rows -->
+        <div class="file-list hidden" id="file-list"></div>
+
+        <!-- Dynamic Options Card -->
+        <div class="card hidden" id="options-card">
+          <div class="options-grid" id="options-grid"></div>
+        </div>
+
+        <!-- Primary Action Row -->
+        <div class="action-row">
+          <button class="btn-primary" id="run-btn">Convert</button>
+          <button class="btn-secondary hidden" id="clear-btn">Clear</button>
+        </div>
+
+        <!-- Animated Progress Card (No ugly console!) -->
+        <div class="progress-card" id="progress-card">
+          <div class="progress-head">
+            <span class="progress-label" id="progress-label">Preparing…</span>
+            <div class="progress-right">
+              <span class="progress-pct" id="progress-pct">0%</span>
+              <button class="cancel-chip" id="cancel-btn">Cancel</button>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <p class="save-note" id="save-note">100% private · Saved to Downloads/FileMorph</p>
+      </section>
+    </main>
+
+    <!-- Bottom Category Navigation -->
+    <nav class="bottom-nav" id="bottom-nav"></nav>
+
+    <!-- Floating Animated Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <div class="toast-body">
+        <div class="toast-badge" id="toast-badge"></div>
+        <div class="toast-text">
+          <div class="toast-title" id="toast-title"></div>
+          <div class="toast-sub" id="toast-sub"></div>
+        </div>
+        <div class="toast-actions">
+          <button class="toast-action hidden" id="toast-action"></button>
+          <button class="toast-close" id="toast-close" aria-label="Dismiss"></button>
+        </div>
+      </div>
+      <div class="toast-bar" id="toast-bar"></div>
+    </div>
+  </div>
+
+  <!-- Offline Bundled Libraries (zero CDN dependency!) -->
+  <script src="vendor/pako.min.js"></script>
+  <script src="vendor/UPNG.js"></script>
+  <script src="vendor/pdf-lib.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/jszip.min.js"></script>
+  <script src="vendor/gifenc.js"></script>
+  <script src="vendor/lame.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
